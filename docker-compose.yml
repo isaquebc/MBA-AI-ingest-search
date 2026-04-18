@@ -1,3 +1,15 @@
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/rag
+    PDF_PATH: /app/document.pdf
+  depends_on:
+    postgres:
+      condition: service_healthy
+    bootstrap_vector_ext:
+      condition: service_completed_successfully
+
 services:
   postgres:
     image: pgvector/pgvector:pg17
@@ -28,6 +40,25 @@ services:
       psql "postgresql://postgres@postgres:5432/rag" -v ON_ERROR_STOP=1
       -c "CREATE EXTENSION IF NOT EXISTS vector;"
     restart: "no"
+
+  ingest:
+    <<: *app
+    profiles: ["app"]
+    command: ["python", "src/ingest.py"]
+
+  search:
+    <<: *app
+    profiles: ["app"]
+    working_dir: /app/src
+    command: ["python", "search.py"]
+
+  chat:
+    <<: *app
+    profiles: ["app"]
+    working_dir: /app/src
+    stdin_open: true
+    tty: true
+    command: ["python", "chat.py"]
 
 volumes:
   postgres_data:

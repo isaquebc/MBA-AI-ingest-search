@@ -1,3 +1,60 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ---- Ambientes virtuais ----
+venv/
+.venv/
+env/
+ENV/
+.python-version
+
+# ---- Segredos / variáveis de ambiente ----
+# Mantém apenas o .env.example versionado; qualquer outro .env fica local.
 .env
-/venv
-__pycache__
+.env.local
+.env.*.local
+!.env.example
+
+# ---- Build e distribuição ----
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# ---- Testes, tipagem e cobertura ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# ---- Caches de ML / embeddings locais ----
+# Modelos HuggingFace costumam ir em ~/.cache; mas se alguém usar
+# TRANSFORMERS_CACHE=./.cache, previne commit acidental.
+.cache/
+.hf_cache/
+sentence_transformers/
+
+# ---- IDEs e editores ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- Sistema operacional ----
+.DS_Store
+Thumbs.db
+
+# ---- Logs e temporários ----
+*.log
+*.tmp
+/tmp/
